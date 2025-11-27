@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback System Prototype</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Feedback System</h1>
+        <form id="feedbackForm">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="rating-group">
+                <label class="rating-label">How would you rate us?</label>
+                <div class="rating-emojis">
+                    <button type="button" class="emoji-btn" data-rating="1">😡</button>
+                    <button type="button" class="emoji-btn" data-rating="2">😐</button>
+                    <button type="button" class="emoji-btn" data-rating="3">🙂</button>
+                    <button type="button" class="emoji-btn" data-rating="4">😃</button>
+                    <button type="button" class="emoji-btn" data-rating="5">🤩</button>
+                </div>
+                <input type="hidden" id="rating" name="rating" value="" required>
+            </div>
+
+            <div class="form-group">
+                <label for="comments">Comments</label>
+                <textarea id="comments" name="comments" placeholder="Share your thoughts..."></textarea>
+            </div>
+
+            <button type="submit">
+                Submit Feedback
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                </div>
+            </button>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <h2>🎉 Thanks for your feedback, <span id="userName"></span>!</h2>
+            <p>We value your thoughts.</p>
+        </div>
+    </div>
+     <script src="script.js"></script>
+</body>
+</html>
